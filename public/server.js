@@ -22,7 +22,7 @@ const hash = (p, salt) => crypto.createHash("sha256").update(salt + p).digest("h
 if (!db.users.length) { const salt = crypto.randomUUID(); db.users.push({ user: "admin", name: "Admin", role: "admin", salt, hash: hash(PASS, salt) }); }
 { // admin password sync: runs only when PASS above has changed since last start (a password changed from the Admin page stays until PASS is edited again)
   const src = hash(PASS, "src"), a = db.users.find(x => x.user === "admin");
-  if (db.passSrc !== undefined && db.passSrc !== src && a) { a.salt = crypto.randomUUID(); a.hash = hash(PASS, a.salt); console.log("Admin password updated from server.js / ADMIN_PASSWORD"); }
+  if ((db.passSrc !== undefined || !!process.env.ADMIN_PASSWORD) && db.passSrc !== src && a) { a.salt = crypto.randomUUID(); a.hash = hash(PASS, a.salt); console.log("Admin password updated from server.js / ADMIN_PASSWORD"); }
   db.passSrc = src;
 }
 const p2 = n => String(n).padStart(2, "0"), dk = ts => { const d = new Date(ts); return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()); };
