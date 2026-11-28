@@ -1,0 +1,106 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Bulk Sender for WhatsApp</title><link rel="stylesheet" href="app.css"><style>body{visibility:hidden}</style></head><body><div class="app">
+<aside><div class="logo">wa<span>bulk</span></div>
+<div class="nav on" id="nv-dash" data-v="dash">&#8962; Dashboard</div><div class="nav" id="nv-msg" data-v="msg">&#9993; Messaging</div><div class="nav" id="nv-ptp" data-v="ptp">&#9200; PTP Reminders</div><div class="nav" id="nv-set" data-v="set">&#9881; Settings</div>
+<div class="nav" id="nvadmin">&#128274; Admin</div><div class="nav" id="nvlogout">&#10162; Logout</div>
+<div class="sp"></div><div class="hint" id="who" style="margin:0 6px 10px"></div><div class="theme"><div id="th-light">&#9728;</div><div id="th-dark">&#9790;</div></div></aside>
+<div class="content">
+
+<div id="v-dash"><div class="dtop"><div><h1 id="welcome">Welcome back</h1><p class="sub">Here's what's happening with your WhatsApp sender</p></div>
+<div class="acts"><button data-go="send">&#10148; Send message</button><button class="ghost" data-go="bulk">+ Bulk send</button><button class="ghost" id="openwa">Open WhatsApp Web</button></div></div>
+<div class="setup"><span>&#10022;</span><b id="stxt"></b><div class="pbar"><div id="sbar"></div></div><a id="snext"></a></div>
+<div class="stats">
+<div class="cell"><small>Today</small><div class="big" id="d-today"></div><div class="pb"><div id="d-tbar"></div></div><div class="cap"><span></span><span id="d-trem"></span></div></div>
+<div class="cell"><small>Sent</small><div class="big" id="d-sent"></div><div class="cap">all time</div></div>
+<div class="cell"><small>Failed</small><div class="big" id="d-fail"></div><div class="cap">all time</div></div>
+<div class="cell"><small>This month</small><div class="big" id="d-month"></div><div class="cap">messages sent</div></div>
+<div class="cell"><small>In queue</small><div class="big" id="d-queue"></div><div class="cap" id="d-qc"></div></div>
+<div class="cell"><small>WhatsApp Web</small><div class="big" id="d-wa" style="font-size:22px"></div><div class="cap" id="d-wac"></div></div></div>
+<div class="two"><div class="box"><h3>Current campaign <a data-go="bulk">Open</a></h3><div id="d-camp"></div></div>
+<div class="box"><h3>Recent messages <a data-go="hist">View all</a></h3><div id="d-recent"></div></div></div></div>
+
+<div id="v-msg" class="hide"><h1>Messaging</h1><p class="sub">Send messages and view your WhatsApp history</p>
+<div class="tabs"><div id="tb-send" data-t="send">Send</div><div id="tb-bulk" class="on" data-t="bulk">Bulk Send</div><div id="tb-camp" data-t="camp">Campaigns</div><div id="tb-hist" data-t="hist">History</div></div>
+
+<div id="t-send" class="hide"><div class="card"><div class="head"><div class="n">1</div><div><b>Send a message</b><small>Send one message to one number</small></div></div>
+<label>Phone number</label><input id="sphone" placeholder="9876543210 or 919876543210"><label>Message</label><textarea id="smsg"></textarea></div>
+<button class="full" id="sgo" disabled>Send message</button></div>
+
+<div id="t-bulk">
+<div class="card"><div class="head"><div class="n">1</div><div><b>Upload your CSV</b><small>One row per recipient, with a header row</small></div></div>
+<div class="drop" id="drop"><div style="font-size:30px">&#8679;</div><b id="dtxt">Drop a CSV here, or click to choose one</b><small id="dsub">CSV or Excel (.xlsx), header row required</small></div>
+<input type="file" id="file" accept=".csv,.xlsx" hidden>
+<a class="lnk" id="sample">&#8681; Download a sample CSV</a><a class="lnk" id="pastetog">Or paste numbers</a>
+<div id="pastebox" class="hide"><label>One number per line (or: name,number)</label><textarea id="paste"></textarea><button class="ghost" id="pasteok" style="margin-top:8px">Use these numbers</button></div></div>
+
+<div class="card off" id="s2"><div class="head"><div class="n">2</div><div><b>Choose the phone column</b><small>We guess the phone column from your headers</small></div></div>
+<div class="row"><div><label>Phone number column</label><select id="pcol"><option>Select a column</option></select></div><div><label>Send from</label><select><option>WhatsApp Web (your logged-in number)</option></select></div></div></div>
+
+<div class="card off" id="s3"><div class="head"><div class="n">3</div><div><b>Write your message</b><small>Insert a column to personalise each message</small></div></div>
+<div class="row"><div><label>Saved templates</label><select id="tplsel"><option value="">-- choose --</option></select></div>
+<div style="flex:none;align-self:flex-end;display:flex;gap:8px"><button class="ghost" id="tplsave">Save</button><button class="ghost" id="tpldel">Delete</button></div></div>
+<label>Message template</label><div class="chips" id="chips"></div>
+<textarea id="body" placeholder="{Hi|Hello} {{ name }}, your order {{ order_id }} is confirmed. Thanks for shopping with us!"></textarea>
+<div class="hint" id="cc2">0 characters</div><div class="hint">Tip: write {Hi|Hello|Hey} and one word is picked at random for each message (lowers the ban risk).</div><div class="err" id="err"></div>
+<div class="prev hide" id="prev"></div></div>
+
+<div class="card off" id="s4"><div class="head"><div class="n">4</div><div><b>Review and send</b><small>Nothing is sent until you confirm</small></div></div>
+<div class="info" id="rev">Sending 0 messages.</div>
+<div class="row"><div><label>Campaign name</label><input id="cname" placeholder="e.g. Diwali offer"></div><div><label>Schedule (optional)</label><input id="cat" type="datetime-local"></div></div>
+<button class="full" id="go" disabled style="margin-top:14px">Send 0 messages</button>
+<button class="ghost full" id="gosave" disabled style="margin-top:8px">Save as campaign (run later or on a schedule)</button></div></div>
+
+<div id="t-camp" class="hide"><div class="card"><div class="tools"><button data-t="bulk">+ New campaign</button></div>
+<table><thead><tr><th>Campaign</th><th>Recipients</th><th>Sent</th><th>Failed</th><th>Status</th><th></th></tr></thead><tbody id="cbody"></tbody></table>
+<div class="hint" id="cempty">No campaigns yet. Create one in Bulk Send.</div>
+<div class="hint">Scheduled campaigns only run while Chrome is open and WhatsApp Web is logged in.</div></div></div>
+
+<div id="t-hist" class="hide"><div class="card"><div class="tools"><select id="hf"><option value="all">All</option><option value="sent">Sent</option><option value="failed">Failed</option></select>
+<input id="hq" placeholder="Search number / message"><button class="ghost" id="hexp">Export CSV</button><button class="ghost" id="hretry">Retry failed</button><button class="ghost" id="hclr">Clear</button></div>
+<table><thead><tr><th>Time</th><th>To</th><th>Message</th><th>Status</th></tr></thead><tbody id="hbody"></tbody></table><div class="hint" id="hempty">No messages sent yet.</div></div></div>
+
+<div class="card hide" id="s5"><b id="stat"></b><div class="bar"><div id="b"></div></div><div class="hint" id="status"></div><pre id="log"></pre>
+<button class="red" id="stop">Stop</button> <button id="resume">Resume</button> <button class="ghost" id="dismiss">Close</button></div>
+</div>
+
+<div id="v-ptp" class="hide"><h1>PTP Reminders</h1><p class="sub">Connect your file and customers get a reminder before their PTP date</p>
+<div class="card"><div class="head"><div class="n">1</div><div><b>Connect your file</b><small>CSV or Excel (.xlsx), with a header row</small></div></div>
+<div class="drop" id="pdrop"><div style="font-size:30px">&#8679;</div><b id="pdtxt">Drop your file here, or click to choose one</b><small id="pdsub">Needs a phone column and a PTP date column</small></div>
+<input type="file" id="pfile" accept=".csv,.xlsx" hidden>
+<div id="pmap" class="hide"><div class="row"><div><label>Phone column</label><select id="p-phone"></select></div><div><label>PTP date column</label><select id="p-date"></select></div></div></div></div>
+
+<div class="card off" id="ps2"><div class="head"><div class="n">2</div><div><b>Reminder rule</b><small>When and how to send</small></div></div>
+<div class="row"><div><label>Days before the PTP date</label><input id="p-days" type="number" min="0" max="30"></div>
+<div><label>Mode</label><select id="p-mode"><option value="manual">Manual (I click the send button)</option><option value="auto">Auto (send automatically)</option></select></div>
+<div id="p-timewrap"><label>Auto send time (daily)</label><input id="p-time" type="time"></div></div>
+<label>Reminder message</label><div class="chips" id="pchips"></div><textarea id="p-body"></textarea>
+<div class="hint">Special: <b>{{ ptp_date }}</b> shows the PTP date. Any other column name works too (e.g. {{ name }}, {{ amount }}).</div>
+<div class="prev hide" id="pprev"></div></div>
+
+<div class="card off" id="ps3"><div class="head"><div class="n">3</div><div><b>Due reminders</b><small id="p-sub"></small></div></div>
+<div class="info" id="p-auto"></div><div class="hint" id="p-up"></div>
+<table style="margin-top:8px"><thead><tr><th>Name</th><th>Phone</th><th>PTP date</th><th>Status</th></tr></thead><tbody id="pbody"></tbody></table>
+<div class="hint" id="pnone"></div>
+<button class="full" id="psend" style="margin-top:14px" disabled>Send pending reminders now</button></div></div>
+
+<div id="v-set" class="hide"><div class="dtop sticky"><div><h1>Settings</h1><p class="sub">Control how fast and how safely your messages are sent</p></div>
+<div class="savebar"><label class="hint" style="display:flex;gap:6px;align-items:center;margin:0;cursor:pointer"><input type="checkbox" id="s-auto" checked style="width:auto;margin:0">Auto-save</label><span class="hint" id="s-state">All changes saved</span><button class="ghost" id="s-discard" disabled>Discard</button><button id="s-save" disabled>Save changes</button></div></div>
+
+<div class="card"><div class="head"><div class="n">1</div><div><b>Sending speed</b><small>A random pause between messages looks more natural</small></div></div>
+<div class="row"><div><label>Minimum delay (seconds)</label><input id="s-min" type="number" min="5"><div class="err" id="e-min"></div></div><div><label>Maximum delay (seconds)</label><input id="s-max" type="number" min="6"><div class="err" id="e-max"></div></div></div></div>
+
+<div class="card"><div class="head"><div class="n">2</div><div><b>Daily limit</b><small>Sending pauses automatically once this many messages have gone out today</small></div></div>
+<div class="row"><div><label>Messages per day</label><input id="s-cap" type="number" min="1"><div class="err" id="e-cap"></div></div><div></div></div></div>
+
+<div class="card"><div class="head"><div class="n">3</div><div><b>Breaks</b><small>Take a longer break after a batch of messages</small></div></div>
+<div class="row"><div><label>Break after every N messages (0 = no breaks)</label><input id="s-batch" type="number" min="0"><div class="err" id="e-batch"></div></div><div><label>Break length, minimum (minutes)</label><input id="s-bmin" type="number" min="1"><div class="err" id="e-bmin"></div></div><div><label>Break length, maximum (minutes)</label><input id="s-bmax" type="number" min="1"><div class="err" id="e-bmax"></div></div></div></div>
+
+<div class="card"><div class="head"><div class="n">4</div><div><b>Phone numbers</b><small>How numbers are cleaned up, and which ones to skip</small></div></div>
+<div class="row"><div><label>Default country code (added to 10-digit numbers)</label><input id="s-cc"  ><div class="err" id="e-cc"></div></div><div></div></div>
+<label>Block list (never message these numbers, one per line)</label><textarea id="s-block"></textarea><div class="err" id="e-block"></div></div>
+
+<div class="card"><div class="head"><div class="n">5</div><div><b>Smart options</b><small>Extra safety and convenience</small></div></div>
+<label class="ck"><input type="checkbox" id="s-dup">Skip numbers that were already messaged successfully</label>
+<label class="ck"><input type="checkbox" id="s-spin">Pick a random word from {Hi|Hello} style options in each message</label>
+<div class="hint" style="margin-top:12px">This tool automates WhatsApp Web, which is unofficial. Sending many messages quickly, or to people who do not expect them, can get your number banned. Only message people who want to hear from you, and keep the WhatsApp tab visible while sending.</div>
+<div style="margin-top:14px"><button class="ghost" id="s-reset">Reset to defaults</button></div></div></div>
+</div></div><div class="toast" id="toast"></div><script src="lib.js"></script><script src="auth.js" data-guard></script><script src="app.js"></script><script src="app2.js"></script></body></html>

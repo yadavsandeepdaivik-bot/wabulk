@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Bulk Sender for WhatsApp (Free)",
+  "version": "2.5.1",
+  "description": "Bulk WhatsApp messaging from CSV or Excel, with campaigns and PTP reminders. Free, no account needed.",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Bulk Sender Dashboard",
+    "default_icon": {
+      "16": "icons/i16.png",
+      "48": "icons/i48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/i16.png",
+    "48": "icons/i48.png",
+    "128": "icons/i128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
