@@ -6,8 +6,8 @@
   m.querySelectorAll("button").forEach(b => b.style.cssText = "margin-top:12px;padding:8px 16px;border:1px solid #c5ccc5;border-radius:8px;background:#fff;color:#13211e;font:inherit;cursor:pointer");
   let d = {};
   pill.onclick = () => { m.style.display = "flex"; draw(); }; m.querySelector("#wax").onclick = () => m.style.display = "none";
-  m.querySelector("#waun").onclick = async () => { if (confirm("Unlink this WhatsApp number?")) { await fetch("/api/wa/unlink", { method: "POST" }); poll(); } };
-  function draw() { m.querySelector("#wat").textContent = d.wa === "connected" ? "Connected: +" + d.me : d.wa === "qr" ? "Scan: WhatsApp > Linked devices > Link a device" : "Connecting...";
+  m.querySelector("#waun").onclick = async () => { if (confirm("Unlink your WhatsApp number? You will need to scan a new QR code.")) { await fetch("/api/wa/unlink", { method: "POST" }); poll(); } };
+  function draw() { m.querySelector("#wat").textContent = d.err ? d.err : d.wa === "connected" ? "Connected: +" + d.me : d.wa === "qr" ? "Scan: WhatsApp > Linked devices > Link a device" : "Connecting...";
     m.querySelector("#waq").innerHTML = d.qr ? '<img src="' + d.qr + '" width="260">' : ""; m.querySelector("#waun").style.display = d.wa === "connected" ? "inline-block" : "none"; }
   async function poll() { try { const r = await fetch("/api/wa"); if (!r.ok) return; d = await r.json();
     pill.textContent = d.wa === "connected" ? "\u25CF WhatsApp +" + d.me : d.wa === "qr" ? "\u25CB Scan QR to connect" : "\u25CB WhatsApp connecting...";
