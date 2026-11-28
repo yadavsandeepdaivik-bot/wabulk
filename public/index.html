@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulk Sender for WhatsApp - Download</title>
+<meta name="description" content="Chrome extension to send WhatsApp messages from a CSV or Excel list, with campaigns and PTP reminders.">
+<style>
+:root{--bg:#f5f7f4;--ink:#13211e;--mute:#58665f;--line:#d7ddd7;--brand:#0e6a5b;--brand-ink:#fff;--note:#fff6e0;--note-line:#e6c97a;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1715;--ink:#e8efec;--mute:#9baba4;--line:#27342f;--brand:#3fb59f;--brand-ink:#06201b;--note:#2a2412;--note-line:#6b5a22;--card:#16201d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:56px 22px 72px}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.08;letter-spacing:-.025em;margin:0 0 16px;font-weight:800}
+h2{font-size:22px;margin:52px 0 14px;letter-spacing:-.01em}
+p{margin:0 0 14px;max-width:62ch}.lead{font-size:19px;color:var(--mute)}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);font-weight:700;font-size:18px;padding:15px 26px;border-radius:10px;text-decoration:none;margin-top:10px}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.meta{color:var(--mute);font-size:15px;margin-top:12px}
+ol{padding:0;margin:0;list-style:none;counter-reset:s}
+ol li{counter-increment:s;position:relative;padding:14px 0 14px 52px;border-top:1px solid var(--line)}
+ol li:last-child{border-bottom:1px solid var(--line)}
+ol li::before{content:counter(s);position:absolute;left:0;top:14px;width:34px;height:34px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:700;display:grid;place-items:center;font-size:16px}
+code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font:15px ui-monospace,Menlo,Consolas,monospace}
+button.copy{margin-left:8px;font:inherit;font-size:14px;padding:3px 10px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.notes{background:var(--note);border:1px solid var(--note-line);border-radius:12px;padding:6px 22px 10px}
+.notes p{margin:14px 0}
+footer{margin-top:56px;color:var(--mute);font-size:14px}
+</style></head>
+<body><main>
+<h1>Bulk Sender for WhatsApp</h1>
+<p class="lead">Send messages from a CSV or Excel list through your own WhatsApp Web. Run campaigns, schedule them, and send PTP reminders.</p>
+<a class="btn" href="/download" download>Download v{{VERSION}}</a>
+<div class="meta">Free zip file, {{SIZE}}. Works in Google Chrome on a computer.</div>
+
+<h2>Install in 5 steps</h2>
+<ol>
+<li>Extract the downloaded zip file into a folder. Keep that folder; Chrome reads the extension from it.</li>
+<li>Open <code id="u">chrome://extensions</code> in a new Chrome tab<button class="copy" id="cp" type="button">Copy</button></li>
+<li>Turn on <b>Developer mode</b> (top right corner).</li>
+<li>Click <b>Load unpacked</b> and choose the extracted folder, the one that contains <code>manifest.json</code>.</li>
+<li>Click the extension icon in the Chrome toolbar and log in. Then open WhatsApp Web and scan the QR code.</li>
+</ol>
+
+<h2>Good to know</h2>
+<div class="notes">
+<p><b>Login:</b> the first login details are in <code>README.txt</code> inside the zip. Change the password right after you log in.</p>
+<p><b>One number per ID:</b> each login ID locks to the first WhatsApp number it sends from. An admin can unlink it in Admin, then Users.</p>
+<p><b>Keep Chrome open</b> while a campaign runs. Scheduled campaigns and reminders also need Chrome open.</p>
+<p><b>Updating:</b> download the new zip, copy its files over the old folder, then press Reload on the extension in <code>chrome://extensions</code>. Your data stays.</p>
+<p><b>Send responsibly:</b> message only people who expect to hear from you. WhatsApp can block numbers that send unwanted messages.</p>
+</div>
+<footer>Version {{VERSION}}</footer>
+</main>
+<script>
+document.getElementById("cp").onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText("chrome://extensions"):Promise.reject()).then(function(){b.textContent="Copied"},function(){b.textContent="Select and copy it"});setTimeout(function(){b.textContent="Copy"},2000)};
+</script>
+</body></html>
