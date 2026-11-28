@@ -1,9 +1,0 @@
-{
-  "name": "wabulk-download",
-  "version": "2.5.1",
-  "private": true,
-  "description": "Download page for the Bulk Sender for WhatsApp Chrome extension",
-  "main": "server.js",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" }
-}
