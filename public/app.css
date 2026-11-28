@@ -203,3 +203,59 @@ button.loading::before{content:"";position:absolute;left:50%;top:50%;width:22px;
 .ld-t{font-size:17px;font-weight:600;letter-spacing:.02em}
 .ld-dots{display:flex;gap:8px}.ld-dots i{width:10px;height:10px;border-radius:50%;background:#fff;animation:dotb 1s ease-in-out infinite}.ld-dots i:nth-child(2){animation-delay:.15s}.ld-dots i:nth-child(3){animation-delay:.3s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ================= STYLE v4 (hero: photo + name + chips, WhatsApp status card) ================= */
+.content{position:relative}
+/* hero sits ON the left part of the banner; the banner illustration on the right is untouched */
+.hero{position:absolute;top:26px;left:30px;right:30px;height:118px;z-index:3;display:flex;align-items:center;gap:18px;padding:0 24px;color:#fff;pointer-events:none;animation:rise .6s ease backwards}
+.hero>*{pointer-events:auto}
+.av{position:relative;width:78px;height:78px;flex:none;border-radius:50%;cursor:pointer;padding:3px;background:linear-gradient(135deg,#fff,#baf5cf);box-shadow:0 8px 22px rgba(0,0,0,.28);transition:.2s}
+.av:hover{transform:scale(1.05) rotate(-2deg)}
+.av-i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;font:800 28px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;color:#fff;background-size:cover;text-shadow:0 2px 6px rgba(0,0,0,.25)}
+.av-c{position:absolute;inset:3px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:22px;background:rgba(0,0,0,.45);opacity:0;transition:.2s}.av:hover .av-c{opacity:1}
+.av::after{content:"";position:absolute;right:2px;bottom:4px;width:15px;height:15px;border-radius:50%;background:#25d366;border:3px solid #fff;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:ping 2s ease-out infinite}
+@keyframes ping{to{box-shadow:0 0 0 9px rgba(37,211,102,0)}}
+.hero-t{min-width:0;max-width:calc(100% - 430px)}
+.hero-t small{display:block;font-size:13px;letter-spacing:.04em;opacity:.92}
+.hero-t h2{margin:1px 0 8px;font-size:27px;line-height:1.15;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 10px rgba(0,0,0,.22)}
+.hero-b{display:flex;flex-wrap:wrap;gap:6px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;color:#fff;background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+.badge.soft{background:rgba(255,255,255,.12);font-weight:500}
+.badge.live{background:rgba(250,204,21,.28);border-color:rgba(253,224,71,.7);animation:blink 1.6s ease-in-out infinite}
+/* WhatsApp status card: straddles the banner's bottom-right edge, below the illustration */
+.hero-r{position:fixed;right:12px;bottom:12px;z-index:60}
+.wa-side{margin:0 0 12px}.wa-side .wac{width:100%;min-width:0;flex-wrap:wrap;gap:9px 10px;padding:10px;box-shadow:var(--shadow)}.wa-side .wac-t{flex:1 1 90px}.wa-side .wac-t small{max-width:none}.wa-side .wac-b{order:3;width:100%;text-align:center;padding:7px 10px}
+.wac{display:flex;align-items:center;gap:11px;padding:9px 10px 9px 9px;min-width:250px;border-radius:16px;cursor:pointer;color:var(--ink);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow2);transition:.2s;position:relative}
+.wac:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(18,140,126,.28)}
+.wac.float{position:fixed;top:14px;right:18px;z-index:40}
+.wac-ic{position:relative;width:40px;height:40px;flex:none;border-radius:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2325d366'/%3E%3Cstop offset='1' stop-color='%23128c7e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M8 21.5l1.2-3.6A8 8 0 1 1 12.6 21z' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M12.6 12.6c.4 2.4 2.4 4.4 4.8 4.8l1.4-1.2-1.8-1-.8.6a3 3 0 0 1-1.6-1.6l.6-.8-1-1.8z' fill='white'/%3E%3C/svg%3E") center/cover}
+.wac-dot{position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;background:#9ca3af;border:3px solid var(--card)}
+.wac-t{flex:1;min-width:0;line-height:1.25}.wac-t b{display:block;font-size:14px}.wac-t small{display:block;color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
+.wac-b{flex:none;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 4px 10px rgba(18,140,126,.3)}
+.wac[data-s=ok] .wac-dot{background:#22c55e;animation:ping 2s ease-out infinite}.wac[data-s=ok] .wac-t b{color:#15803d}
+.wac[data-s=qr] .wac-dot{background:#f59e0b;animation:pingo 1.4s ease-out infinite}.wac[data-s=qr] .wac-b{background:linear-gradient(135deg,#fbbf24,#f59e0b);animation:pulse 1.4s ease-in-out infinite}.wac[data-s=qr]{border-color:#fcd34d}
+.wac[data-s=err] .wac-dot{background:#ef4444}.wac[data-s=err] .wac-b{background:linear-gradient(135deg,#f87171,#dc2626)}.wac[data-s=err]{border-color:#fca5a5}
+.wac[data-s=wait] .wac-dot{background:#9ca3af;animation:blink 1s infinite}.wac[data-s=wait] .wac-b{background:var(--soft);color:var(--mute);box-shadow:none}
+@keyframes pingo{0%{box-shadow:0 0 0 0 rgba(245,158,11,.6)}100%{box-shadow:0 0 0 9px rgba(245,158,11,0)}}
+/* WhatsApp popup (QR / manage) */
+.wam{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;background:rgba(7,40,36,.55);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.25s}
+.wam.on{opacity:1;visibility:visible}
+.wam-box{position:relative;width:100%;max-width:380px;text-align:center;background:var(--card);border-radius:22px;padding:30px 26px 24px;box-shadow:0 30px 70px rgba(0,0,0,.35);transform:translateY(14px) scale(.96);transition:.3s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.wam.on .wam-box{transform:none}
+.wam-box::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--g1),var(--c-teal),var(--c-blue),var(--c-purple))}
+.wam-x{position:absolute;right:12px;top:12px;width:32px;height:32px;padding:0;border-radius:50%;background:var(--soft);color:var(--ink);font-size:20px;line-height:1;box-shadow:none}.wam-x::after{display:none}
+.wam-h{width:68px;height:68px;margin:2px auto 12px;border-radius:50%;display:grid;place-items:center;font-size:32px;font-weight:800;color:#fff;background:linear-gradient(135deg,#9ca3af,#6b7280)}
+.wam-h.ok{background:linear-gradient(135deg,#25d366,#128c7e);animation:pop .5s cubic-bezier(.2,1.4,.4,1)}.wam-h.qr{background:linear-gradient(135deg,#fbbf24,#f59e0b)}.wam-h.err{background:linear-gradient(135deg,#f87171,#dc2626)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.wam-s{margin-bottom:12px;line-height:1.5}.wam-s b{font-size:17px}.wam-s span{color:var(--mute)}
+.qrbox{display:inline-block;padding:12px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}.qrbox img{display:block;border-radius:6px}
+.steps{text-align:left;margin:14px auto 0;padding:12px 14px 12px 32px;border-radius:12px;background:var(--soft);font-size:13.5px;line-height:1.8}
+.spin{display:inline-block;width:28px;height:28px;border-radius:50%;border:4px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .8s linear infinite}
+.wam-box>button.ghost{margin-top:14px}
+@media(max-width:900px){
+  .hero{top:18px;left:12px;right:12px;height:84px;padding:0 14px;gap:12px;border-radius:18px;background:linear-gradient(90deg,rgba(7,94,84,.92) 0%,rgba(7,94,84,.8) 62%,rgba(7,94,84,0) 100%)}
+  .hero-t small{font-size:11.5px;white-space:nowrap}
+  .av{width:56px;height:56px}.av-i{font-size:20px}.av::after{width:12px;height:12px;border-width:2px}
+  .hero-t{max-width:100%}.hero-t h2{font-size:20px;margin-bottom:0}.hero-b{display:none}
+  .wac{min-width:0}
+}
