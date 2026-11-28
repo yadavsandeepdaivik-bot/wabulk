@@ -3,7 +3,7 @@ const express = require("express"), fs = require("fs"), path = require("path"), 
 const { default: makeWASocket, useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion } = require("@whiskeysockets/baileys");
 const DATA = process.env.DATA_DIR || "./data", AUTH = process.env.AUTH_DIR || path.join(DATA, "auth"), PORT = process.env.PORT || 3000;
 // >>> ADMIN PASSWORD: yahan apna naya password likho (ya Railway Variable ADMIN_PASSWORD set karo). Badalke redeploy karte hi admin ka password ye ho jayega.
-const PASS = process.env.ADMIN_PASSWORD || "admin123", SECRET = process.env.SECRET || PASS;
+const PASS = process.env.ADMIN_PASSWORD || "SANDEEP@0762", SECRET = process.env.SECRET || PASS;
 fs.mkdirSync(DATA, { recursive: true }); fs.mkdirSync(AUTH, { recursive: true });
 
 // =====================================================================
